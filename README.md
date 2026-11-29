@@ -1,12 +1,10 @@
 # Indexed smooth cyclic isogeny evaluation: thesis reproducibility
 
-Python 3 with NumPy, SciPy, SymPy and pandas:
+Install the Python dependencies and run the Section 4.3 experiment from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt
 python unified_experiment/run_experiment.py
-python averaged_vow_estimates.py
-python full_list_estimates.py
 ```
 
 ## Current experiment (Section 4.3)
@@ -21,8 +19,8 @@ The unified cost-averaging experiment uses 432 function versions: three configur
 
 The command regenerates observations.csv, summary.csv and by_curve.csv in unified_experiment/. See [the experiment documentation](unified_experiment/README.md) for the methodology and limitations. The previous local reproduction took about 7–9 seconds; timings vary by hardware.
 
-## Numerical estimates
+## Numerical study (Section 5 and Appendix A)
 
-The first numerical script was reconstructed from Section 5 and checked against the manuscript's tables (three decimal places). Both numerical scripts report heuristic work proxies, not calibrated security estimates.
+The [numerical directory](numerical/) contains the C++17 discrete cutoff search, the Python balanced-factorization sampler, and their reference results. The search compares five arithmetic cost models at 15 memory budgets. The reported work values are base-two logarithms of model estimates. See the [reproduction commands](numerical/README.md).
 
 No license is assigned by this package.
