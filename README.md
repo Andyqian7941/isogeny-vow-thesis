@@ -28,6 +28,6 @@ Without the shared library, the solver uses the Python fallback. Native binary i
 - `isogeny_average_scaled.py`: current experiment.
 - `fp2_roots.py`, `fp2_roots_fast.py`, `fp2_roots_native.cpp`: root solver and optional acceleration.
 - `isogeny_average.py`, `isogeny_average_control.py`, `isogeny_average_large.py`, `isogeny_average_extended.py`: earlier experiments retained for provenance. The first two now write their CSV outputs to the current directory rather than `/mnt/data`.
-- `data/isogeny_average_scaled.csv`: observations supporting the current experimental table; other CSVs are historical or intermediate runs.
+- The original observations supporting Table 1 (`isogeny_average_scaled.csv`) and historical CSVs are in the separate thesis reproducibility ZIP, not currently committed here. The commands above regenerate experimental observations.
 
 Experiments use precomputed modular-polynomial endpoints and charged arithmetic proxies, not measured decoder runtime or a full Frobenius-claw attack. No license is assigned by this package.
