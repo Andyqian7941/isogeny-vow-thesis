@@ -1,23 +1,15 @@
 # Indexed smooth cyclic isogeny evaluation: thesis reproducibility
 
-Install the Python dependencies and run the Section 4.3 experiment from the repository root.
+## Fixed-cohort decoder benchmark (Section 4.3)
+
+Install SymPy from the repository requirements, then run:
 
 ```sh
-python -m pip install -r requirements.txt
-python unified_experiment/run_experiment.py
+python decoder_benchmark/run.py > reproduced_operations.csv
+diff -u decoder_benchmark/operations.csv reproduced_operations.csv
 ```
 
-## Current experiment (Section 4.3)
-
-The unified cost-averaging experiment uses 432 function versions: three configurations, three starting curves each, two distinguished-point policies, and 24 versions per curve and policy.
-
-| p | X | b | N | Qualifying pairs per curve | Prefix R | Randomized R |
-|---:|---:|---:|---:|---:|---:|---:|
-| 10007 | 32 | 3 | 266 | 84–220 | 1.12222 | 0.99818 |
-| 100003 | 40 | 5 | 596 | 64–146 | 1.09653 | 0.99627 |
-| 1000000007 | 48 | 7 | 1020 | 0–9 | 1.08810 | 1.00626 |
-
-The command regenerates observations.csv, summary.csv and by_curve.csv in unified_experiment/. See [the experiment documentation](unified_experiment/README.md) for the methodology and limitations. The previous local reproduction took about 7–9 seconds; timings vary by hardware.
+The four variants combine individual Horner specialization or product/remainder-tree batching with full extraction or indexed selection. Each uses identical degree chains and digits over the supersingular start \(j=1728\) in characteristic 10007. The benchmark counts field operations by stage, excludes coefficient construction and tape generation, and checks endpoint agreement for the two specialization strategies within each root-ordering convention. It measures fixed cohorts. The earlier conventional vOW experiment is available separately in [unified_experiment](unified_experiment/).
 
 ## SQIsign comparison (Section 5)
 
