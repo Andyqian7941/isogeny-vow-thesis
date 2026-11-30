@@ -1,6 +1,8 @@
-"""Matched fixed-cohort decoder benchmark on small supersingular examples."""
+"""Fixed-cohort decoder cost calibration on small supersingular examples."""
+from collections import Counter
 import csv
 from itertools import groupby
+import math
 import random
 import sys
 
@@ -156,8 +158,7 @@ def decode(inputs, coefficients, batched, indexed):
 def main():
     coefficients = modular_coefficients()
     rng = random.Random(73921)
-    writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["shape", "calls", "mode", "stage", "adds", "muls", "invs"])
+    rows = []
     for shape in ("uniform", "mixed"):
         for size in (16, 64, 256):
             inputs = []
@@ -166,18 +167,35 @@ def main():
                 chain = [(ell, rng.randrange(ell + (j == 0 or primes[j - 1] != ell)))
                          for j, ell in enumerate(primes)]
                 inputs.append(((1728, 0), chain))
-            for indexed in (False, True):
-                reference = None
-                for batched in (False, True):
-                    endpoints, stages = decode(inputs, coefficients, batched, indexed)
-                    if batched:
-                        assert endpoints == reference
-                    else:
-                        reference = endpoints
-                    mode = ("indexed" if indexed else "full") + ("_batched" if batched else "_single")
-                    for stage, counts in stages.items():
-                        writer.writerow([shape, size, mode, stage,
-                                         counts["add"], counts["mul"], counts["inv"]])
+            _, stages = decode(inputs, coefficients, True, True)
+            layers = Counter()
+            for _, chain in inputs:
+                occurrences = Counter()
+                for ell, _ in chain:
+                    layers[ell, occurrences[ell]] += 1
+                    occurrences[ell] += 1
+            proxy = 0.0
+            for (ell, _), count in layers.items():
+                log_ell = math.log2(ell)
+                root = ell * log_ell * max(1, math.log2(log_ell))
+                specialization = root * log_ell
+                blocks = (count + ell - 1) // ell
+                proxy += 3 * (count * math.log2(P) * root + blocks * ell * specialization)
+            measured = sum(sum(stage.values()) for stage in stages.values())
+            rows.append((shape, size, proxy, measured))
+
+    # Fit on smaller cohorts in log space, then evaluate the held-out sizes.
+    training = [math.log(observed / proxy)
+                for _, size, proxy, observed in rows if size < 256]
+    factor = math.exp(sum(training) / len(training))
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(["shape", "calls", "split", "proxy", "field_operations",
+                     "factor", "fitted_operations", "observed_over_fitted"])
+    for shape, size, proxy, observed in rows:
+        fitted = factor * proxy
+        writer.writerow([shape, size, "fit" if size < 256 else "holdout",
+                         f"{proxy:.6f}", observed, f"{factor:.9f}",
+                         f"{fitted:.6f}", f"{observed / fitted:.6f}"])
 
 
 if __name__ == "__main__":

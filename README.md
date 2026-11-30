@@ -9,7 +9,7 @@ python decoder_benchmark/run.py > reproduced_operations.csv
 diff -u decoder_benchmark/operations.csv reproduced_operations.csv
 ```
 
-The four variants combine individual Horner specialization or product/remainder-tree batching with full extraction or indexed selection. Each uses identical degree chains and digits over the supersingular start \(j=1728\) in characteristic 10007. The benchmark counts field operations by stage, excludes coefficient construction and tape generation, and checks endpoint agreement for the two specialization strategies within each root-ordering convention. It measures fixed cohorts. The earlier conventional vOW experiment is available separately in [unified_experiment](unified_experiment/).
+The benchmark counts field additions (including subtractions), multiplications and inversions for batched indexed decoding over characteristic 10007 at degrees 2 and 3. It charges each operation once and excludes coefficient construction and tape generation. The proxy sums the indexed root cost and the specialization cost of each block, including incomplete blocks. The script fits one multiplier by geometric mean of observed-to-proxy ratios at 16 and 64 requests and evaluates it at 256. The earlier conventional vOW study is in [unified_experiment](unified_experiment/).
 
 ## SQIsign comparison (Section 5)
 
