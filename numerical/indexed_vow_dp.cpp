@@ -47,4 +47,10 @@ int main(int argc,char**argv){int h=argc>1?atoi(argv[1]):32, lim=argc>2?atoi(arg
  }
  }
  cout<<"L2,log2S,mode,method,b,log2width,log2work,log2N,log2P,log2w,log2cost\n"<<setprecision(12);for(auto &z:B)for(int m=0;m<2;m++)for(int t=0;t<6;t++){auto v=z.best[m][t];cout<<z.L<<','<<z.S<<','<<(m?"conservative":"optimistic")<<','<<vector<string>{"coarse","averaged","batched","indexed","batched_indexed","full_list"}[t]<<','<<v.b<<','<<v.width<<','<<v.work<<','<<v.N<<','<<v.P<<','<<v.w<<','<<v.cost<<'\n';}
+ // HyperSolver's extrapolated work does not use the DP memory budget.
+ for(double L:sizes){
+   const double work=15.88+log2(3.67)+L/2;
+   cout<<L<<",,extrapolated,hypersolver,,,"<<work<<",,,,"<<'\n';
+ }
+
 }
