@@ -1,6 +1,6 @@
 # Indexed smooth cyclic isogeny evaluation: thesis reproducibility
 
-## Fixed-cohort decoder benchmark (Section 4.3)
+## Fixed-cohort cost calibration (Section 6)
 
 Install SymPy from the repository requirements, then run:
 
