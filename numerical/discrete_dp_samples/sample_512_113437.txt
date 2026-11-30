@@ -1,5 +1,0 @@
-L=512 b=113437 gamma=0.676805 trials=100000 ess=2077
-log2 W (importance estimate): 239.01385; saddle: 238.96258; difference: +0.05126
-balanced lower: 0.9942376 (SE 0.00234), penalty bits 0.0083
-balanced upper: 0.9990458 (SE 0.000953), penalty bits 0.0014
-old conservative: 1.040728e-06 (SE 3.28e-08), penalty bits 19.8740

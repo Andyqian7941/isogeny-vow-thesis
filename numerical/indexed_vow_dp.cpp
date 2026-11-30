@@ -1,20 +1,21 @@
 // g++ -O3 -std=c++17 indexed_vow_dp.cpp -o dp
-// ./dp 32 1048576 nearest > result.csv
+// ./dp 64 1048576 nearest > sqisign_vow.csv
 #include <bits/stdc++.h>
 using namespace std;
 struct Best {double work=INFINITY,b=0,width=0,N=0,P=0,w=0,cost=0; void put(double v,int p,double k,double n,double pp,double ww,double c){if(v<work){work=v;b=p;width=k;N=n;P=pp;w=ww;cost=c;}}};
-struct Budget {int L,S; Best best[2][5];};
+struct Budget {double L,S; Best best[2][5];};
 int main(int argc,char**argv){int h=argc>1?atoi(argv[1]):32, lim=argc>2?atoi(argv[2]):1048576;string mode=argc>3?argv[3]:"nearest"; if(h<1||lim<2)return 1;
  vector<bool> is(lim+1,true);is[0]=is[1]=false;for(int i=2;i<=lim/i;i++)if(is[i])for(int j=i*i;j<=lim;j+=i)is[j]=false;
- int nx=ceil(h*(511./6+log2(lim)/2))+1,ny=2*nx;vector<double> f(nx+1),q(nx+1),r(nx+1),s(nx+1),k(nx+1),u(ny+1);f[0]=k[0]=u[0]=1;
- vector<Budget> B;for(auto [L,ss]:vector<pair<int,vector<int>>>{{256,{30,40,50,52}},{384,{40,50,60,70,75}},{512,{40,60,80,90,95,96}}})for(int S:ss)B.push_back({L,S});
+ const vector<double> sizes={324+log2(3.),500+log2(27.),664+log2(17.)};
+ int nx=ceil(h*((sizes.back()-1)/6+log2(lim)/2))+1,ny=2*nx;vector<double> f(nx+1),q(nx+1),r(nx+1),s(nx+1),k(nx+1),u(ny+1);f[0]=k[0]=u[0]=1;
+ vector<Budget> B;for(size_t i=0;i<sizes.size();++i) B.push_back({sizes[i],80.+40.*i+log2(2*ceil(sizes[i]))});
  double db=0,layer=0;
  for(int p=2;p<=lim;p++)if(is[p]){double ell=p,l=log2(ell),a=max(1.,l),Q=ell*a*a*max(1.,log2(a)),R=Q/a,sq=ell*ell,rt=sqrt(ell);int d=mode=="floor"?floor(h*l):mode=="ceil"?ceil(h*l):llround(h*l); d=max(1,d);db+=sq;layer+=ell*Q/l;
  for(int j=nx;j>=d;j--){double t=f[j-d];q[j]+=q[j-d]+Q*t;r[j]+=r[j-d]+R*t;s[j]+=s[j-d]+sq*t;f[j]+=t;}
  for(int j=d;j<=nx;j++){double t=ell*f[j-d];q[j]+=ell*q[j-d]+Q*t;r[j]+=ell*r[j-d]+R*t;s[j]+=ell*s[j-d]+sq*t;f[j]+=t;k[j]+=k[j-d];}
  for(int j=d;j<=ny;j++)u[j]+=rt*u[j-d];
  double F=0,Qsum=0,Rsum=0,Ssum=0,K=0,U=0;int pos=-1,upos=-1;
- for(int L:{256,384,512}){double x=(L-1)/6.+l/2.;int ix=min(nx,int(floor(h*x+1e-9))),iy=min(ny,int(floor(h*2*x+1e-9))),ic=min(ny,int(floor(h*(2*x-l)+1e-9)));while(pos<ix){++pos;F+=f[pos];Qsum+=q[pos];Rsum+=r[pos];Ssum+=s[pos];K+=k[pos];}
+ for(double L:sizes){double x=(L-1)/6.+l/2.;int ix=min(nx,int(floor(h*x+1e-9))),iy=min(ny,int(floor(h*2*x+1e-9))),ic=min(ny,int(floor(h*(2*x-l)+1e-9)));while(pos<ix){++pos;F+=f[pos];Qsum+=q[pos];Rsum+=r[pos];Ssum+=s[pos];K+=k[pos];}
  while(upos<ic){++upos;U+=u[upos];}double Uc=U;while(upos<iy){++upos;U+=u[upos];}double Uo=U;
  double Fx=F,Kx=K,Qx=Qsum,Rx=Rsum,Sx=Ssum;
  if(p<=3){ // Direct finite enumeration removes rounding at the two smallest cutoffs.

@@ -19,8 +19,8 @@ The unified cost-averaging experiment uses 432 function versions: three configur
 
 The command regenerates observations.csv, summary.csv and by_curve.csv in unified_experiment/. See [the experiment documentation](unified_experiment/README.md) for the methodology and limitations. The previous local reproduction took about 7–9 seconds; timings vary by hardware.
 
-## Numerical study (Section 5 and Appendix A)
+## SQIsign comparison (Section 5)
 
-The [numerical directory](numerical/) contains the C++17 discrete cutoff search, the Python balanced-factorization sampler, and their reference results. The search compares five arithmetic cost models at 15 memory budgets. The reported work values are base-two logarithms of model estimates. See the [reproduction commands](numerical/README.md).
+The [numerical directory](numerical/) contains the batched indexed vOW and prescribed-degree full-list estimators used in the current SQIsign comparison, with reference outputs and reproduction commands.
 
 No license is assigned by this package.
