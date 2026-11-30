@@ -1,5 +1,11 @@
 # Indexed smooth cyclic isogeny evaluation: thesis reproducibility
 
+The [thesis PDF](manuscript/thesis_indexed.pdf) and [LaTeX source](manuscript/thesis_indexed.tex) include the Section 4 corollary for adaptive calls without visit averaging. Its per-version bound uses fresh randomness for full root extraction. The corollary states the cohort condition needed for the per-budgeted-call estimate.
+
+## Illustrative decoder comparison (Section 5)
+
+From a clone with its Git history, run `python3 numerical/illustrative_table.py` to print the five LaTeX data rows of the illustrative comparison. The script reads the archived resolution-64 grid at commit `b9bb7f5`. The two grid points use different budgets and characteristics from the SQIsign table. Each point reports the optimized work under both degree proxies.
+
 ## Fixed-cohort cost calibration (Section 6)
 
 Install SymPy from the repository requirements, then run:
